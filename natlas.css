@@ -1,0 +1,2024 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+
+/* =========================================================
+   NAWASA STORY ATLAS — premium Arabic typography + 3D globe
+   ========================================================= */
+#nawasa-space {
+  --ns-ink: #073f3b;
+  --ns-deep: #075d52;
+  --ns-green: #168b69;
+  --ns-mint: #8ce0bc;
+  --ns-gold: #e6c98b;
+  --ns-paper: #fffdf6;
+  direction: rtl;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  padding: 30px clamp(12px, 2.5vw, 28px) 24px;
+  border: 1px solid rgba(104, 176, 146, .22);
+  border-radius: 26px;
+  color: var(--ns-ink);
+  background:
+    radial-gradient(ellipse at 50% 13%, rgba(210, 250, 230, .98) 0%, rgba(239, 252, 244, .96) 34%, transparent 68%),
+    radial-gradient(ellipse at 50% 65%, #eaf7ef 0%, #f8fcf8 62%, #fff 100%);
+  font-family: "Cairo", "Tajawal", "Noto Kufi Arabic", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+#nawasa-space *, #nawasa-space *::before, #nawasa-space *::after { box-sizing: border-box; }
+#nawasa-space button, #nawasa-space a { -webkit-tap-highlight-color: transparent; }
+#nawasa-space .ns-stars {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .5;
+  background-image:
+    radial-gradient(circle, rgba(28, 132, 97, .28) 1px, transparent 1.7px),
+    radial-gradient(circle, rgba(219, 177, 99, .28) 1px, transparent 1.8px);
+  background-size: 47px 47px, 83px 83px;
+  background-position: 3px 8px, 27px 19px;
+  mask-image: linear-gradient(to bottom, #000, transparent 88%);
+}
+
+/* Header typography */
+#nawasa-space .ns-header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 12px 5px 0;
+}
+#nawasa-space .ns-overline {
+  display: inline-block;
+  color: #6a9e88;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 3.2px;
+  text-transform: uppercase;
+}
+#nawasa-space .ns-header h2 {
+  position: relative;
+  display: table;
+  margin: 12px auto 7px;
+  padding: 0 15px 8px;
+  color: #075b4c;
+  font-size: clamp(30px, 5.1vw, 53px);
+  font-weight: 1000;
+  line-height: 1.45;
+  letter-spacing: -.7px;
+  background: linear-gradient(100deg, #064a43 8%, #15936b 48%, #957340 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 5px 0 rgba(137, 202, 164, .25));
+  text-shadow: none;
+}
+#nawasa-space .ns-header h2::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 23%;
+  width: 54%;
+  height: 2px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, #56b889, #d7bd82, #56b889, transparent);
+  box-shadow: 0 0 13px rgba(58, 164, 117, .35);
+}
+#nawasa-space .ns-header p {
+  margin: 0;
+  color: #729987;
+  font-size: clamp(11px, 1.7vw, 14px);
+  font-weight: 600;
+  letter-spacing: .2px;
+}
+#nawasa-space .ns-header-orbit {
+  display: block;
+  width: 7px;
+  height: 7px;
+  margin: 15px auto 0;
+  border-radius: 50%;
+  background: #c9a96e;
+  box-shadow: 0 0 0 6px rgba(201, 169, 110, .12), 0 0 19px rgba(201, 169, 110, .7);
+}
+
+/* Main 3D atlas stage */
+#nawasa-space .ns-universe {
+  position: relative;
+  width: min(100%, 1050px);
+  height: clamp(490px, 58vw, 610px);
+  margin: 0 auto;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+  isolation: isolate;
+}
+#nawasa-space .ns-letter-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+#nawasa-space .ns-floating-letter {
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  color: var(--letter-color);
+  font-size: var(--letter-size);
+  font-weight: 900;
+  line-height: 1;
+  opacity: .48;
+  text-shadow: 1px 1px 0 rgba(255,255,255,.9), 3px 5px 10px rgba(7, 82, 59, .2);
+  transform-style: preserve-3d;
+  user-select: none;
+  animation: nsLetterDrift var(--duration) ease-in-out var(--delay) infinite alternate;
+}
+@keyframes nsLetterDrift {
+  0% { transform: translate3d(0, 0, var(--depth)) rotateX(-28deg) rotateY(36deg) rotateZ(-9deg); }
+  100% { transform: translate3d(var(--move-x), var(--move-y), calc(var(--depth) + 35px)) rotateX(30deg) rotateY(-42deg) rotateZ(12deg); }
+}
+#nawasa-space .ns-orbit-ring {
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  width: min(76vw, 640px);
+  height: min(25vw, 205px);
+  border: 1px solid rgba(86, 164, 128, .2);
+  border-radius: 50%;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) rotateX(67deg) rotateZ(-17deg);
+  box-shadow: 0 0 20px rgba(75, 164, 119, .05);
+}
+#nawasa-space .ns-orbit-ring-one { animation: nsOrbitSpin 23s linear infinite; }
+#nawasa-space .ns-orbit-ring-two {
+  width: min(88vw, 760px);
+  height: min(31vw, 250px);
+  border-color: rgba(192, 160, 101, .18);
+  transform: translate(-50%, -50%) rotateX(69deg) rotateZ(28deg);
+  animation: nsOrbitSpinReverse 31s linear infinite;
+}
+#nawasa-space .ns-orbit-ring-three {
+  width: min(64vw, 530px);
+  height: min(20vw, 165px);
+  border-style: dashed;
+  border-color: rgba(57, 150, 112, .16);
+  transform: translate(-50%, -50%) rotateX(71deg) rotateZ(4deg);
+  animation: nsOrbitSpinThird 37s linear infinite;
+}
+@keyframes nsOrbitSpinThird {
+  from { transform: translate(-50%, -50%) rotateX(71deg) rotateZ(4deg); }
+  to { transform: translate(-50%, -50%) rotateX(71deg) rotateZ(364deg); }
+}
+@keyframes nsOrbitSpin {
+  from { transform: translate(-50%, -50%) rotateX(67deg) rotateZ(-17deg); }
+  to { transform: translate(-50%, -50%) rotateX(67deg) rotateZ(343deg); }
+}
+@keyframes nsOrbitSpinReverse {
+  from { transform: translate(-50%, -50%) rotateX(69deg) rotateZ(28deg); }
+  to { transform: translate(-50%, -50%) rotateX(69deg) rotateZ(-332deg); }
+}
+
+#nawasa-space .ns-globe-shell {
+  position: absolute;
+  top: 43%;
+  left: 50%;
+  width: min(74vw, 510px);
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-style: preserve-3d;
+}
+#nawasa-space .ns-globe {
+  position: relative;
+  width: clamp(275px, 39vw, 385px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid rgba(192, 247, 222, .82);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 31% 24%, rgba(139, 229, 204, .98) 0%, rgba(35, 157, 137, .98) 20%, rgba(5, 91, 105, .98) 57%, #022d4d 100%);
+  box-shadow:
+    inset -23px -17px 38px rgba(0, 17, 46, .65),
+    inset 12px 10px 26px rgba(197, 255, 229, .28),
+    0 0 0 9px rgba(102, 184, 147, .08),
+    0 0 0 20px rgba(102, 184, 147, .035),
+    0 24px 70px rgba(8, 73, 64, .25),
+    0 0 58px rgba(66, 174, 139, .19);
+  transform: translateZ(22px);
+  transform-style: preserve-3d;
+  isolation: isolate;
+}
+#nawasa-space .ns-globe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 28% 23%, rgba(255,255,255,.28), transparent 28%),
+    radial-gradient(ellipse at 50% 50%, transparent 48%, rgba(0, 15, 39, .16) 76%, rgba(0, 12, 34, .72) 100%);
+  box-shadow: inset 7px 5px 17px rgba(255,255,255,.13), inset -18px -13px 24px rgba(0,0,0,.32);
+}
+#nawasa-space .ns-globe-map {
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto 0 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+  opacity: .88;
+  filter: drop-shadow(0 2px 3px rgba(0, 34, 46, .3));
+}
+#nawasa-space .ns-globe-map svg {
+  display: block;
+  width: 200%;
+  max-width: none;
+  height: 100%;
+  animation: nsMapRotate 34s linear infinite;
+}
+@keyframes nsMapRotate { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+#nawasa-space .ns-globe-titles {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+#nawasa-space .ns-globe-tag {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: max-content;
+  max-width: 112px;
+  padding: 4px 8px 5px;
+  overflow: hidden;
+  border: 1px solid rgba(214, 255, 232, .58);
+  border-radius: 20px;
+  color: #f4fff8;
+  background: linear-gradient(135deg, rgba(4, 83, 83, .78), rgba(5, 50, 74, .68));
+  box-shadow: 0 4px 12px rgba(0, 16, 38, .2), inset 0 1px rgba(255,255,255,.16);
+  backdrop-filter: blur(4px);
+  font-family: inherit;
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  pointer-events: auto;
+  transform-style: preserve-3d;
+  transform: translate3d(var(--x, 0px), var(--y, 0px), var(--z, 0px)) translate(-50%, -50%) rotateY(var(--yaw, 0deg)) scale(var(--scale, .8));
+  transition: border-color .25s, background .25s;
+}
+#nawasa-space .ns-globe-tag:hover,
+#nawasa-space .ns-globe-tag:focus-visible {
+  border-color: #ffe0a1;
+  outline: none;
+  background: rgba(149, 111, 51, .94);
+}
+#nawasa-space .ns-globe-shine {
+  position: absolute;
+  z-index: 5;
+  top: 5%;
+  left: 9%;
+  width: 39%;
+  height: 18%;
+  border-radius: 50%;
+  background: rgba(232, 255, 244, .25);
+  filter: blur(17px);
+  transform: rotate(-34deg);
+  pointer-events: none;
+}
+#nawasa-space .ns-globe-rim {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  border: 1px solid rgba(225, 255, 240, .43);
+  border-radius: 50%;
+  box-shadow: inset 0 0 22px rgba(185, 255, 224, .11);
+  pointer-events: none;
+}
+#nawasa-space .ns-globe-shadow {
+  width: 68%;
+  height: 28px;
+  margin-top: -1px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 58, 56, .3), transparent 70%);
+  filter: blur(8px);
+  transform: rotateX(68deg) translateZ(-20px);
+}
+#nawasa-space .ns-globe-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+  margin-top: 10px;
+  text-align: center;
+}
+#nawasa-space .ns-globe-caption span {
+  color: #8aaa99;
+  font: 800 8px/1.4 "Segoe UI", Tahoma, sans-serif;
+  letter-spacing: 2px;
+}
+#nawasa-space .ns-globe-caption strong {
+  color: #276d59;
+  font-size: 11px;
+  font-weight: 800;
+  text-shadow: 0 1px 0 white;
+}
+
+/* Headlines assemble from flying Arabic characters */
+#nawasa-space .ns-formed-headlines {
+  position: absolute;
+  z-index: 8;
+  right: 2%;
+  bottom: 4px;
+  left: 2%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px 14px;
+  min-height: 54px;
+  perspective: 700px;
+  pointer-events: none;
+}
+#nawasa-space .ns-formed-title {
+  display: block;
+  max-width: min(31%, 300px);
+  padding: 7px 11px;
+  border: 1px solid rgba(116, 181, 144, .25);
+  border-radius: 22px;
+  color: #176c50;
+  background: linear-gradient(120deg, rgba(255,255,255,.82), rgba(225,247,233,.76));
+  box-shadow: 0 8px 20px rgba(29, 107, 72, .08), inset 0 1px rgba(255,255,255,.9);
+  text-align: center;
+  font-size: clamp(9px, 1.25vw, 12px);
+  font-weight: 900;
+  line-height: 1.7;
+  transform-style: preserve-3d;
+  animation: nsHeadlineHover 4s ease-in-out infinite alternate;
+}
+#nawasa-space .ns-title-char {
+  display: inline-block;
+  min-width: .12em;
+  opacity: 0;
+  transform-style: preserve-3d;
+  animation: nsLetterAssemble .9s cubic-bezier(.16,.8,.22,1) forwards;
+  animation-delay: var(--char-delay, 0ms);
+}
+@keyframes nsLetterAssemble {
+  0% {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translate3d(var(--start-x), var(--start-y), var(--start-z)) rotateX(160deg) rotateY(120deg) scale(.18);
+  }
+  64% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 22px) rotateX(-12deg) rotateY(-15deg) scale(1.16);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) rotateX(0) rotateY(0) scale(1);
+  }
+}
+@keyframes nsHeadlineHover {
+  from { transform: translateY(0) rotateX(0) rotateY(-2deg); }
+  to { transform: translateY(-5px) rotateX(4deg) rotateY(2deg); }
+}
+
+/* Section heading */
+#nawasa-space .ns-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 3px auto 17px;
+}
+#nawasa-space .ns-section-title span {
+  width: clamp(35px, 7vw, 75px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #91c7a7);
+}
+#nawasa-space .ns-section-title span:last-child { transform: rotate(180deg); }
+#nawasa-space .ns-section-title h3 {
+  margin: 0;
+  color: #17674f;
+  font-size: clamp(18px, 2.4vw, 23px);
+  font-weight: 950;
+  text-shadow: 0 2px 0 rgba(255,255,255,.9), 0 5px 14px rgba(38, 127, 85, .12);
+}
+#nawasa-space .ns-feed-toolbar {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 11px;
+  width: min(100%, 1220px);
+  margin: 0 auto 2px;
+  text-align: center;
+  perspective: 1100px;
+}
+#nawasa-space .ns-feed-toolbar-meta {
+  display: flex;
+  flex: 0 0 244px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 8px;
+  border: 1px solid rgba(150, 194, 160, .3);
+  border-radius: 19px;
+  background: linear-gradient(145deg, rgba(255,255,255,.84), rgba(231,247,235,.76));
+  box-shadow: 0 9px 22px rgba(32, 103, 69, .07), inset 0 1px 0 #fff;
+}
+#nawasa-space .ns-feed-scope {
+  color: #688f79;
+  font-size: 10px;
+  font-weight: 800;
+}
+#nawasa-space .ns-main-feed {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid rgba(190, 170, 119, .58);
+  border-radius: 18px;
+  color: #17664d;
+  background: linear-gradient(120deg, #fffdf5, #eaf7ed);
+  box-shadow: 0 5px 0 rgba(133, 161, 123, .16), 0 8px 15px rgba(32, 103, 69, .09), inset 0 1px 0 #fff;
+  font: 800 10px/1.7 "Cairo", Tahoma, sans-serif;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+#nawasa-space .ns-main-feed:hover,
+#nawasa-space .ns-main-feed:focus-visible {
+  outline: none;
+  background: linear-gradient(120deg, #fff6df, #e2f5e8);
+  box-shadow: 0 7px 0 rgba(133, 161, 123, .12), 0 12px 18px rgba(32, 103, 69, .13);
+  transform: translateY(-2px);
+}
+#nawasa-space .ns-main-feed[aria-pressed="true"] {
+  opacity: .9;
+  cursor: pointer;
+}
+/* A miniature solar system grows around the permanent forum-wide RSS control. */
+#nawasa-space .ns-rss-cosmos {
+  position: relative;
+  display: grid;
+  width: 224px;
+  max-width: 100%;
+  height: 194px;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: visible;
+  isolation: isolate;
+  perspective: 760px;
+  transform-style: preserve-3d;
+}
+#nawasa-space .ns-rss-star-field {
+  position: absolute;
+  inset: 7px;
+  z-index: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.98) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(209,178,111,.8) 0 1px, transparent 2px),
+    radial-gradient(circle, rgba(89,180,139,.65) 0 .8px, transparent 1.7px);
+  background-size: 31px 29px, 47px 43px, 23px 37px;
+  background-position: 3px 2px, 14px 17px, 8px 11px;
+  opacity: .74;
+  animation: nsRssStarTwinkle 5.5s ease-in-out infinite alternate;
+}
+#nawasa-space .ns-rss-orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  border: 1px solid rgba(77,154,119,.36);
+  border-radius: 50%;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  box-shadow: 0 0 12px rgba(75,156,117,.08), inset 0 0 9px rgba(255,255,255,.32);
+}
+#nawasa-space .ns-rss-orbit-ring-one {
+  width: 94%;
+  height: 45%;
+  border-color: rgba(183,151,88,.47);
+  animation: nsRssRingTurnOne 19s linear infinite;
+}
+#nawasa-space .ns-rss-orbit-ring-two {
+  width: 72%;
+  height: 78%;
+  border-style: dashed;
+  border-color: rgba(70,162,122,.38);
+  animation: nsRssRingTurnTwo 27s linear infinite;
+}
+#nawasa-space .ns-rss-orbit-ring-three {
+  width: 100%;
+  height: 31%;
+  border-color: rgba(49,128,133,.29);
+  animation: nsRssRingTurnThree 33s linear infinite;
+}
+#nawasa-space .ns-rss-word-orbit,
+#nawasa-space .ns-rss-glyph-orbit {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: visible;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+#nawasa-space .ns-rss-orbit-word,
+#nawasa-space .ns-rss-orbit-glyph {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  min-width: 23px;
+  min-height: 23px;
+  place-items: center;
+  padding: 3px 7px;
+  border: 1px solid rgba(255,255,255,.78);
+  border-radius: 20px;
+  color: #17684f;
+  background: linear-gradient(145deg, rgba(255,255,255,.95), rgba(220,244,228,.88));
+  box-shadow: 0 3px 9px rgba(14,77,56,.15), inset 0 1px 0 white;
+  font: 800 8px/1.4 "Cairo", Tahoma, sans-serif;
+  white-space: nowrap;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  animation: nsRssWordOrbit var(--orbit-duration, 19s) linear var(--orbit-delay, 0s) infinite;
+}
+#nawasa-space .ns-rss-orbit-word:nth-child(3n) {
+  color: #8a6a37;
+  border-color: rgba(220,194,139,.85);
+  background: linear-gradient(145deg, #fffdf2, #f2e4bd);
+}
+#nawasa-space .ns-rss-orbit-word:nth-child(3n + 1) {
+  color: #176c79;
+  background: linear-gradient(145deg, #f4ffff, #d8f1ed);
+}
+#nawasa-space .ns-rss-orbit-glyph {
+  z-index: 2;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  color: var(--glyph-color, #28916b);
+  background: transparent;
+  box-shadow: none;
+  font-size: var(--glyph-size, 15px);
+  text-shadow: 0 0 7px rgba(255,255,255,.92), 0 3px 8px rgba(24,103,74,.2);
+  animation-duration: var(--orbit-duration, 15s);
+}
+#nawasa-space .ns-rss-core {
+  position: relative;
+  z-index: 8;
+  display: grid;
+  width: 164px;
+  min-height: 66px;
+  place-items: center;
+  transform: translateZ(35px);
+  transform-style: preserve-3d;
+}
+#nawasa-space .ns-rss-core-halo {
+  position: absolute;
+  inset: -13px -9px;
+  z-index: -1;
+  border: 1px solid rgba(213,184,119,.52);
+  border-radius: 28px;
+  background: radial-gradient(ellipse, rgba(255,255,255,.95), rgba(221,245,229,.28) 70%, transparent 100%);
+  box-shadow: 0 0 0 5px rgba(255,255,255,.19), 0 0 25px rgba(77,163,117,.19), inset 0 0 17px rgba(255,255,255,.86);
+  animation: nsRssCorePulse 3.8s ease-in-out infinite;
+}
+#nawasa-space .ns-rss-core .ns-main-feed {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 54px;
+  padding: 8px 10px;
+  border-radius: 18px;
+  font-size: 9px;
+  line-height: 1.7;
+  white-space: normal;
+  box-shadow: 0 5px 0 rgba(133,161,123,.2), 0 9px 19px rgba(23,93,66,.18), inset 0 1px 0 white;
+  transform: translateZ(12px);
+}
+#nawasa-space .ns-rss-core .ns-main-feed:hover,
+#nawasa-space .ns-rss-core .ns-main-feed:focus-visible {
+  transform: translateY(-2px) translateZ(18px) scale(1.025);
+}
+#nawasa-space .ns-rss-cosmos[data-scope="section"] .ns-rss-core-halo {
+  border-color: rgba(65,160,125,.62);
+  box-shadow: 0 0 0 5px rgba(91,177,135,.1), 0 0 27px rgba(65,160,125,.26), inset 0 0 17px rgba(255,255,255,.9);
+}
+@keyframes nsRssWordOrbit {
+  0% {
+    opacity: .82;
+    transform: translate(-50%,-50%) rotateY(0deg) rotateX(var(--orbit-tilt, 62deg)) translateZ(var(--orbit-radius, 82px)) rotateY(0deg) scale(.82);
+  }
+  48% { opacity: 1; }
+  100% {
+    opacity: .82;
+    transform: translate(-50%,-50%) rotateY(360deg) rotateX(var(--orbit-tilt, 62deg)) translateZ(var(--orbit-radius, 82px)) rotateY(-360deg) scale(.82);
+  }
+}
+@keyframes nsRssRingTurnOne {
+  from { transform: translate(-50%,-50%) rotateX(68deg) rotateZ(-17deg); }
+  to { transform: translate(-50%,-50%) rotateX(68deg) rotateZ(343deg); }
+}
+@keyframes nsRssRingTurnTwo {
+  from { transform: translate(-50%,-50%) rotateX(62deg) rotateZ(23deg); }
+  to { transform: translate(-50%,-50%) rotateX(62deg) rotateZ(383deg); }
+}
+@keyframes nsRssRingTurnThree {
+  from { transform: translate(-50%,-50%) rotateX(74deg) rotateZ(7deg); }
+  to { transform: translate(-50%,-50%) rotateX(74deg) rotateZ(367deg); }
+}
+@keyframes nsRssStarTwinkle {
+  from { opacity: .42; filter: brightness(.9); }
+  to { opacity: .95; filter: brightness(1.3); }
+}
+@keyframes nsRssCorePulse {
+  0%,100% { transform: scale(.97) translateZ(0); opacity: .75; }
+  50% { transform: scale(1.04) translateZ(0); opacity: 1; }
+}
+#nawasa-space .ns-section-atlas {
+  display: flex;
+  flex: 1 1 760px;
+  align-items: stretch;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px 9px 15px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  direction: rtl;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(71, 146, 103, .48) rgba(207, 232, 211, .45);
+  border: 1px solid rgba(123, 183, 143, .25);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.94), transparent 76%),
+    linear-gradient(145deg, rgba(229,247,233,.82), rgba(244,250,240,.9));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 9px 24px rgba(30, 100, 68, .07);
+  transform-style: preserve-3d;
+}
+#nawasa-space .ns-section-atlas::-webkit-scrollbar { height: 7px; }
+#nawasa-space .ns-section-atlas::-webkit-scrollbar-track { border-radius: 8px; background: rgba(207,232,211,.45); }
+#nawasa-space .ns-section-atlas::-webkit-scrollbar-thumb { border-radius: 8px; background: rgba(71,146,103,.48); }
+#nawasa-space .ns-section-atlas {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: auto;
+  overscroll-behavior-x: contain;
+  will-change: scroll-position;
+}
+
+/* Section buttons remain real buttons: show the normal pointer, never the drag cursor. */
+#nawasa-space .ns-section-atlas .ns-mini-country,
+#nawasa-space .ns-section-atlas .ns-mini-country * {
+  cursor: pointer;
+}
+
+#nawasa-space .ns-section-atlas.ns-atlas-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
+/* Freeze card hover/3D effects while the strip is moving to prevent visual shaking. */
+#nawasa-space .ns-section-atlas.ns-atlas-dragging > *,
+#nawasa-space .ns-section-atlas.ns-atlas-dragging > * * {
+  pointer-events: none !important;
+}
+#nawasa-space .ns-section-atlas.ns-atlas-dragging .ns-mini-continent,
+#nawasa-space .ns-section-atlas.ns-atlas-dragging .ns-mini-country,
+#nawasa-space .ns-section-atlas.ns-atlas-dragging .ns-mini-country svg {
+  transition: none !important;
+  transform: none !important;
+  animation-play-state: paused !important;
+}
+#nawasa-space .ns-atlas-loading {
+  align-self: center;
+  width: 100%;
+  color: #729987;
+  font-size: 10px;
+  font-weight: 800;
+}
+#nawasa-space .ns-mini-continent {
+  position: relative;
+  display: flex;
+  flex: 0 0 206px;
+  flex-direction: column;
+  gap: 7px;
+  min-height: 132px;
+  padding: 10px 10px 11px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--continent-accent, #b8dfc4) 54%, white 46%);
+  border-radius: 29px 19px 26px 18px / 19px 29px 18px 27px;
+  background:
+    radial-gradient(ellipse at 24% 18%, rgba(255,255,255,.9), transparent 48%),
+    linear-gradient(145deg, color-mix(in srgb, var(--continent-accent, #b8dfc4) 31%, white 69%), rgba(255,255,255,.82));
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--continent-accent, #b8dfc4) 42%, #769b83 58%), 0 10px 16px rgba(27, 91, 62, .11), inset 0 1px 0 rgba(255,255,255,.95);
+  scroll-snap-align: start;
+  transform: translateZ(0) rotateX(2deg);
+  transform-style: preserve-3d;
+  transition: transform .28s ease, box-shadow .28s ease;
+}
+#nawasa-space .ns-mini-continent::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed color-mix(in srgb, var(--continent-accent, #b8dfc4) 62%, #fff 38%);
+  border-radius: inherit;
+  opacity: .58;
+  pointer-events: none;
+}
+#nawasa-space .ns-mini-continent::after {
+  content: "";
+  position: absolute;
+  top: 35px;
+  right: 10px;
+  width: 48px;
+  height: 34px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 48% 52% 61% 39%;
+  background: rgba(255,255,255,.17);
+  transform: rotate(-18deg) translateZ(2px);
+  pointer-events: none;
+}
+#nawasa-space .ns-mini-continent:hover {
+  z-index: 2;
+  /* Keep the card anchored under the pointer; use lighting, not a moving lift. */
+  transform: translateZ(0) rotateX(2deg);
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--continent-accent, #b8dfc4) 42%, #769b83 58%), 0 12px 18px rgba(27, 91, 62, .13), inset 0 1px 0 #fff;
+}
+#nawasa-space .ns-mini-continent-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 25px;
+  padding: 0 2px 5px;
+  border-bottom: 1px solid rgba(80, 133, 95, .16);
+  color: #27694f;
+  text-align: right;
+  font: 900 10px/1.5 "Cairo", Tahoma, sans-serif;
+}
+#nawasa-space .ns-mini-continent-dot {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--continent-accent, #b8dfc4) 68%, white 32%);
+  border-radius: 50%;
+  color: #286b55;
+  background: rgba(255,255,255,.75);
+  box-shadow: 0 2px 5px rgba(28, 94, 62, .1);
+  font-size: 11px;
+}
+#nawasa-space .ns-mini-country-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 7px;
+}
+#nawasa-space .ns-mini-country {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 63px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 5px 4px 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.94);
+  border-radius: 15px 10px 17px 11px;
+  color: #145e4a;
+  background:
+    radial-gradient(circle at 30% 18%, rgba(255,255,255,.98), transparent 43%),
+    linear-gradient(145deg, rgba(255,255,255,.92), color-mix(in srgb, var(--continent-accent, #b8dfc4) 34%, white 66%));
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--continent-accent, #b8dfc4) 52%, #749c81 48%), 0 5px 9px rgba(38, 100, 67, .1), inset 0 1px 0 #fff;
+  font: 800 8px/1.5 "Cairo", Tahoma, sans-serif;
+  cursor: pointer;
+  transform: translateZ(4px);
+  transform-style: preserve-3d;
+  transition: transform .22s ease, box-shadow .22s ease, color .22s ease, border-color .22s ease;
+}
+#nawasa-space .ns-mini-country::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(112, 168, 127, .13);
+  border-radius: 11px 8px 13px 8px;
+  pointer-events: none;
+}
+#nawasa-space .ns-mini-country:hover,
+#nawasa-space .ns-mini-country:focus-visible {
+  z-index: 3;
+  outline: none;
+  color: #805f2b;
+  border-color: #fff0c4;
+  box-shadow: 0 5px 0 rgba(157, 130, 75, .48), 0 10px 17px rgba(40, 91, 62, .16), 0 0 15px color-mix(in srgb, var(--continent-accent, #b8dfc4) 70%, transparent);
+  /* Highlight the section button without shifting its hit area. */
+  transform: translateZ(4px);
+}
+#nawasa-space .ns-mini-country.ns-feed-active,
+#nawasa-space .ns-mini-country[aria-pressed="true"] {
+  color: #fffdf2;
+  border-color: #ffe7a8;
+  background: linear-gradient(145deg, #987b48, #176b55 78%);
+  box-shadow: 0 4px 0 #765f3d, 0 0 0 2px rgba(255,231,168,.28), 0 9px 18px rgba(29, 91, 65, .22), inset 0 1px 0 rgba(255,255,255,.45);
+  transform: translateZ(4px);
+}
+#nawasa-space .ns-mini-country svg {
+  position: relative;
+  z-index: 1;
+  width: 25px;
+  height: 25px;
+  color: var(--continent-accent, #6eae88);
+  filter: drop-shadow(0 2px 2px rgba(15, 77, 56, .17));
+  transition: transform .22s ease, filter .22s ease;
+}
+#nawasa-space .ns-mini-country:hover svg,
+#nawasa-space .ns-mini-country:focus-visible svg,
+#nawasa-space .ns-mini-country[aria-pressed="true"] svg { transform: translateZ(8px) scale(1.12); filter: drop-shadow(0 0 5px rgba(255,255,255,.8)); }
+#nawasa-space .ns-mini-country-name {
+  position: relative;
+  z-index: 1;
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#nawasa-space .ns-main-feed:focus-visible,
+#nawasa-space .ns-mini-country:focus-visible { outline: 2px solid #b58d4e; outline-offset: 3px; }
+@media (max-width: 760px) {
+  #nawasa-space .ns-feed-toolbar { flex-direction: column; }
+  #nawasa-space .ns-feed-toolbar-meta { flex: 0 0 auto; flex-direction: column; justify-content: center; width: 100%; padding: 10px; }
+  #nawasa-space .ns-rss-cosmos { width: 224px; height: 190px; }
+  #nawasa-space .ns-section-atlas { flex: 0 0 auto; width: 100%; }
+}
+@media (max-width: 420px) {
+  #nawasa-space .ns-feed-toolbar-meta { align-items: center; flex-direction: column; }
+  #nawasa-space .ns-rss-cosmos { width: min(224px, 100%); height: 184px; }
+  #nawasa-space .ns-mini-continent { flex-basis: 190px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #nawasa-space .ns-mini-continent,
+  #nawasa-space .ns-mini-country,
+  #nawasa-space .ns-mini-country svg { transition: none !important; transform: none !important; }
+}
+#nawasa-space .ns-status {
+  min-height: 37px;
+  padding: 9px 10px 13px;
+  color: #7b9f8b;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* 16 story cards — four across on wide screens */
+#nawasa-space .ns-feed {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  width: min(100%, 1220px);
+  margin: 0 auto;
+  align-items: stretch;
+}
+#nawasa-space .ns-item {
+  --card-rx: 0deg;
+  --card-ry: 0deg;
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 218px;
+  flex-direction: column;
+  padding: 17px 16px 14px;
+  overflow: hidden;
+  border: 1px solid rgba(133, 190, 153, .34);
+  border-radius: 19px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(217, 246, 225, .85), transparent 46%),
+    linear-gradient(145deg, rgba(255,255,255,.98), rgba(243, 251, 245, .96));
+  box-shadow: 0 8px 22px rgba(35, 100, 69, .075), inset 0 1px 0 rgba(255,255,255,.95);
+  transform: perspective(850px) rotateX(var(--card-rx)) rotateY(var(--card-ry)) translateY(0);
+  transform-style: preserve-3d;
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  animation: nsCardEnter .65s both;
+  animation-delay: var(--card-delay, 0ms);
+}
+#nawasa-space .ns-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, #d5b77d, #54b789 52%, #d9f0df);
+}
+#nawasa-space .ns-item::after {
+  content: "✦";
+  position: absolute;
+  left: 12px;
+  top: 9px;
+  color: rgba(186, 153, 91, .4);
+  font-size: 13px;
+  transform: translateZ(18px);
+}
+@keyframes nsCardEnter {
+  from { opacity: 0; transform: perspective(850px) translateY(24px) rotateX(-14deg) scale(.97); }
+  to { opacity: 1; transform: perspective(850px) translateY(0) rotateX(0) scale(1); }
+}
+#nawasa-space .ns-item:hover {
+  z-index: 2;
+  border-color: rgba(76, 166, 116, .65);
+  box-shadow: 0 18px 34px rgba(29, 112, 75, .16), 0 3px 0 rgba(83, 171, 119, .12), inset 0 1px 0 white;
+}
+#nawasa-space .ns-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 11px;
+}
+#nawasa-space .ns-number {
+  color: #8aab98;
+  font: 800 9px/1.4 "Segoe UI", Tahoma, sans-serif;
+  letter-spacing: 1.3px;
+}
+#nawasa-space .ns-card-symbol {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+  place-items: center;
+  border: 1px solid rgba(177, 205, 168, .55);
+  border-radius: 50%;
+  color: #9b8051;
+  background: #f8f4e9;
+  font-size: 12px;
+}
+#nawasa-space .ns-title {
+  display: -webkit-box;
+  width: 100%;
+  min-height: 72px;
+  padding: 2px 0 8px;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: #145e4a;
+  text-align: right;
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.85;
+  cursor: pointer;
+  transform: translateZ(20px);
+}
+#nawasa-space .ns-title:hover,
+#nawasa-space .ns-title:focus-visible {
+  color: #b0874d;
+  outline: none;
+}
+#nawasa-space .ns-date {
+  display: block;
+  margin-top: auto;
+  color: #91a99a;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+#nawasa-space .ns-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(211, 231, 215, .9);
+}
+#nawasa-space .ns-actions-label {
+  color: #80a28e;
+  font-size: 10px;
+  font-weight: 700;
+}
+#nawasa-space .ns-action-buttons { display: flex; gap: 6px; }
+#nawasa-space .ns-actions button {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border: 1px solid rgba(190, 219, 195, .8);
+  border-radius: 50%;
+  color: #27835d;
+  background: #edf8ef;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform .25s ease, color .25s ease, background .25s ease, box-shadow .25s ease;
+}
+#nawasa-space .ns-actions button:hover,
+#nawasa-space .ns-actions button:focus-visible {
+  color: white;
+  background: #16845d;
+  box-shadow: 0 5px 12px rgba(22, 132, 93, .22);
+  outline: none;
+  transform: translateY(-2px) rotate(8deg);
+}
+
+/* Footer */
+#nawasa-space .ns-footer {
+  padding: 27px 5px 5px;
+  color: #81a590;
+  text-align: center;
+}
+#nawasa-space .ns-footer span {
+  color: #bb9a60;
+  font-size: 23px;
+  text-shadow: 0 0 14px rgba(187, 154, 96, .3);
+}
+#nawasa-space .ns-footer p { margin: 5px 0; font-size: 12px; font-weight: 700; }
+#nawasa-space .ns-footer small {
+  font: 800 8px/1.5 "Segoe UI", Tahoma, sans-serif;
+  letter-spacing: 2.5px;
+}
+
+/* Reading modal */
+#nawasa-space .ns-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+#nawasa-space .ns-modal.ns-open { display: flex; }
+#nawasa-space .ns-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 34, 29, .78);
+  backdrop-filter: blur(9px);
+}
+#nawasa-space .ns-paper {
+  position: relative;
+  z-index: 1;
+  width: min(760px, 100%);
+  max-height: min(90vh, 900px);
+  padding: 36px clamp(17px, 5vw, 56px);
+  overflow: auto;
+  border: 1px solid rgba(194, 171, 117, .48);
+  border-radius: 14px;
+  color: #315d49;
+  background:
+    linear-gradient(90deg, transparent 0, transparent 33px, rgba(190, 128, 115, .13) 34px, transparent 35px),
+    repeating-linear-gradient(to bottom, #fffdf6 0, #fffdf6 34px, #e9f0df 35px, #fffdf6 36px);
+  box-shadow: 0 28px 100px rgba(0, 17, 13, .45), inset 0 0 35px rgba(204, 179, 123, .08);
+  animation: nsPaperOpen .45s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes nsPaperOpen {
+  from { opacity: 0; transform: translateY(28px) rotateX(-8deg) scale(.97); }
+  to { opacity: 1; transform: translateY(0) rotateX(0) scale(1); }
+}
+#nawasa-space .ns-close {
+  position: sticky;
+  top: 0;
+  float: left;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #d4e7d6;
+  border-radius: 50%;
+  color: #14734c;
+  background: #edf7eb;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+#nawasa-space .ns-paper-top {
+  color: #42946a;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+#nawasa-space .ns-paper-ornament {
+  margin: 15px;
+  color: #aa9365;
+  text-align: center;
+  font-size: 36px;
+}
+#nawasa-space .ns-paper h2 {
+  color: #155b3e;
+  text-align: center;
+  font-size: clamp(19px, 3vw, 24px);
+  font-weight: 900;
+  line-height: 1.9;
+}
+#nawasa-space .ns-paper-meta {
+  margin: 12px;
+  color: #84a48c;
+  text-align: center;
+  font-size: 10px;
+}
+#nawasa-space .ns-paper-rule {
+  height: 2px;
+  margin: 20px 0;
+  background: linear-gradient(90deg, transparent, #82b998, #c8ad77, #82b998, transparent);
+}
+#nawasa-space #nsArticleContent {
+  color: #345e48;
+  text-align: justify;
+  font-size: 15px;
+  line-height: 2.25;
+  overflow-wrap: anywhere;
+}
+#nawasa-space #nsArticleContent img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 12px auto;
+  border-radius: 9px;
+  box-shadow: 0 7px 22px rgba(36, 94, 64, .12);
+}
+#nawasa-space #nsArticleContent a { color: #148455; overflow-wrap: anywhere; }
+#nawasa-space #nsArticleContent blockquote {
+  margin: 15px 0;
+  padding: 8px 15px;
+  border-right: 3px solid #79b58e;
+  background: rgba(239, 248, 239, .88);
+}
+#nawasa-space #nsArticleContent table { max-width: 100%; border-collapse: collapse; }
+#nawasa-space #nsArticleContent pre { max-width: 100%; overflow: auto; }
+#nawasa-space .ns-paper-end {
+  padding: 22px;
+  color: #aa9365;
+  text-align: center;
+  font-size: 22px;
+}
+#nawasa-space #nsOriginal,
+#nawasa-space .ns-share-main {
+  display: block;
+  width: 100%;
+  max-width: 290px;
+  margin: 11px auto;
+  padding: 12px 16px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 25px;
+  color: white;
+  background: linear-gradient(110deg, #0c684d, #23966a);
+  box-shadow: 0 7px 16px rgba(22, 125, 82, .16);
+  text-align: center;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+#nawasa-space .ns-share-main {
+  color: #176d4c;
+  background: linear-gradient(110deg, #e4f3e6, #f8f3e5);
+  border-color: #d7e7d8;
+}
+
+/* Responsive: four cards per row on desktop; two then one on narrow screens */
+@media (max-width: 980px) {
+  #nawasa-space .ns-feed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #nawasa-space .ns-universe { height: 530px; }
+  #nawasa-space .ns-globe-shell { top: 42%; }
+}
+@media (max-width: 560px) {
+  #nawasa-space { padding: 21px 10px 18px; border-radius: 18px; }
+  #nawasa-space .ns-header { padding-top: 8px; }
+  #nawasa-space .ns-overline { font-size: 8px; letter-spacing: 2px; }
+  #nawasa-space .ns-universe { height: 470px; }
+  #nawasa-space .ns-globe-shell { top: 41%; width: 100%; }
+  #nawasa-space .ns-globe { width: min(76vw, 320px); }
+  #nawasa-space .ns-globe-tag { max-width: 88px; padding: 3px 6px; font-size: 7px; }
+  #nawasa-space .ns-orbit-ring { top: 40%; width: 95vw; height: 31vw; }
+  #nawasa-space .ns-orbit-ring-two { width: 106vw; height: 37vw; }
+  #nawasa-space .ns-orbit-ring-three { width: 82vw; height: 25vw; }
+  #nawasa-space .ns-formed-headlines { bottom: 0; gap: 5px; }
+  #nawasa-space .ns-formed-title { max-width: 94%; width: 94%; padding: 5px 8px; font-size: 9px; }
+  #nawasa-space .ns-feed { grid-template-columns: 1fr; gap: 12px; }
+  #nawasa-space .ns-item { min-height: 190px; }
+  #nawasa-space .ns-title { min-height: 55px; }
+  #nawasa-space .ns-paper { padding: 28px 16px; }
+  #nawasa-space #nsArticleContent { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #nawasa-space *, #nawasa-space *::before, #nawasa-space *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* =========================================================
+   INTERACTIVE ATLAS EXTENSION — Arabic shaping, orbiting glyphs,
+   drag rotation, continent zoom and poetic forum territories.
+   ========================================================= */
+#nawasa-space .ns-letter-layer {
+  overflow: visible;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+#nawasa-space .ns-floating-letter {
+  left: 50%;
+  top: 43%;
+  z-index: 1;
+  display: grid;
+  width: 1em;
+  height: 1em;
+  place-items: center;
+  margin: -.5em 0 0 -.5em;
+  opacity: .68;
+  text-shadow: 0 0 8px rgba(255,255,255,.9), 0 4px 12px rgba(4,71,56,.2);
+  backface-visibility: visible;
+  animation: nsOrbitGlyph var(--duration, 18s) linear var(--delay, 0s) infinite;
+}
+@keyframes nsOrbitGlyph {
+  from {
+    transform: rotateY(0deg) rotateX(var(--orbit-tilt, 0deg))
+      translateZ(var(--orbit-radius, 230px)) translateY(var(--orbit-y, 0px)) rotateZ(0deg);
+  }
+  to {
+    transform: rotateY(360deg) rotateX(var(--orbit-tilt, 0deg))
+      translateZ(var(--orbit-radius, 230px)) translateY(var(--orbit-y, 0px)) rotateZ(360deg);
+  }
+}
+#nawasa-space .ns-globe {
+  cursor: grab;
+  touch-action: none;
+  transition: transform .48s cubic-bezier(.2,.8,.2,1), box-shadow .48s ease;
+  will-change: transform;
+}
+#nawasa-space .ns-globe.ns-dragging { cursor: grabbing; }
+#nawasa-space .ns-globe.ns-region-zoom {
+  transform: translate3d(var(--zoom-x, 0px), var(--zoom-y, 0px), 22px) scale(1.19);
+  box-shadow:
+    inset -23px -17px 38px rgba(0,17,46,.62),
+    inset 12px 10px 26px rgba(197,255,229,.3),
+    0 0 0 12px rgba(213,188,124,.16),
+    0 0 0 24px rgba(102,184,147,.07),
+    0 28px 85px rgba(8,73,64,.34),
+    0 0 85px rgba(66,174,139,.28);
+}
+#nawasa-space .ns-globe-map svg {
+  animation: none !important;
+  will-change: transform;
+  transition: transform .08s linear;
+}
+#nawasa-space .ns-globe-tag {
+  direction: rtl;
+  unicode-bidi: plaintext;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  max-width: 128px;
+  min-width: 54px;
+  line-height: 1.55;
+  font-family: "Cairo", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  text-rendering: optimizeLegibility;
+}
+#nawasa-space .ns-continent-layer {
+  position: absolute;
+  z-index: 7;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+}
+#nawasa-space .ns-continent-hotspot {
+  position: absolute;
+  display: block;
+  padding: 0;
+  border: 1px solid rgba(220,255,234,.04);
+  border-radius: 48% 52% 44% 56%;
+  background: rgba(150,255,202,.015);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.025);
+  cursor: zoom-in;
+  pointer-events: auto;
+  transform: translate(-50%,-50%) scale(1);
+  transition: transform .38s ease, background .38s ease, border-color .38s ease, box-shadow .38s ease;
+}
+#nawasa-space .ns-continent-hotspot::before {
+  content: "";
+  position: absolute;
+  inset: 11%;
+  border: 1px dashed rgba(218,255,234,.12);
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+#nawasa-space .ns-continent-hotspot::after {
+  content: attr(data-label);
+  position: absolute;
+  right: 50%;
+  bottom: -4px;
+  padding: 3px 7px;
+  border: 1px solid rgba(214,255,232,.24);
+  border-radius: 14px;
+  color: rgba(245,255,248,.86);
+  background: rgba(4,65,66,.68);
+  box-shadow: 0 3px 10px rgba(0,20,35,.15);
+  font: 800 7px/1.5 "Cairo", Tahoma, sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(50%) translateY(5px);
+  transition: opacity .3s ease, transform .3s ease;
+  pointer-events: none;
+}
+#nawasa-space .ns-continent-hotspot:hover,
+#nawasa-space .ns-continent-hotspot:focus-visible,
+#nawasa-space .ns-continent-hotspot.ns-active {
+  z-index: 3;
+  border-color: rgba(255,237,183,.7);
+  background: rgba(218,255,225,.16);
+  box-shadow: 0 0 0 5px rgba(255,225,157,.08), 0 0 26px rgba(226,255,225,.25), inset 0 0 20px rgba(220,255,234,.17);
+  outline: none;
+  transform: translate(-50%,-50%) scale(1.13);
+}
+#nawasa-space .ns-continent-hotspot:hover::before,
+#nawasa-space .ns-continent-hotspot:focus-visible::before,
+#nawasa-space .ns-continent-hotspot.ns-active::before,
+#nawasa-space .ns-continent-hotspot:hover::after,
+#nawasa-space .ns-continent-hotspot:focus-visible::after,
+#nawasa-space .ns-continent-hotspot.ns-active::after {
+  opacity: 1;
+}
+#nawasa-space .ns-continent-hotspot:hover::after,
+#nawasa-space .ns-continent-hotspot:focus-visible::after,
+#nawasa-space .ns-continent-hotspot.ns-active::after {
+  transform: translateX(50%) translateY(0);
+}
+#nawasa-space .ns-continent-panel {
+  position: absolute;
+  z-index: 40;
+  top: 12%;
+  left: -238px;
+  width: 226px;
+  max-height: 330px;
+  padding: 15px 14px 13px;
+  overflow: auto;
+  border: 1px solid rgba(222,197,139,.62);
+  border-radius: 18px;
+  color: #effff4;
+  background: linear-gradient(145deg, rgba(6,72,65,.96), rgba(4,43,60,.96));
+  box-shadow: 0 18px 48px rgba(0,33,35,.3), inset 0 1px rgba(255,255,255,.15);
+  backdrop-filter: blur(13px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(-12px,8px,0) rotateY(12deg) scale(.94);
+  transform-origin: right center;
+  transition: opacity .28s ease, visibility .28s ease, transform .38s cubic-bezier(.2,.8,.2,1);
+}
+#nawasa-space .ns-continent-panel.ns-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0,0,0) rotateY(0) scale(1);
+}
+#nawasa-space .ns-continent-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+#nawasa-space .ns-continent-kicker {
+  display: block;
+  margin-bottom: 3px;
+  color: #d8c18b;
+  font: 800 8px/1.4 "Segoe UI", Tahoma, sans-serif;
+  letter-spacing: 1.3px;
+}
+#nawasa-space .ns-continent-panel h3 {
+  margin: 0;
+  color: #f4ffef;
+  font: 900 16px/1.6 "Cairo", Tahoma, sans-serif;
+}
+#nawasa-space .ns-continent-desc {
+  margin: 3px 0 11px;
+  color: rgba(227,248,234,.78);
+  font: 600 10px/1.8 "Cairo", Tahoma, sans-serif;
+}
+#nawasa-space .ns-continent-close {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  place-items: center;
+  border: 1px solid rgba(225,244,223,.22);
+  border-radius: 50%;
+  color: #f6f4df;
+  background: rgba(255,255,255,.08);
+  font-size: 17px;
+  cursor: pointer;
+}
+#nawasa-space .ns-continent-lands-title {
+  margin: 0 0 8px;
+  color: #d5c08e;
+  font-size: 9px;
+  font-weight: 800;
+}
+#nawasa-space .ns-continent-lands {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 7px;
+}
+#nawasa-space .ns-country-link {
+  display: flex;
+  min-width: 0;
+  min-height: 49px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  padding: 6px 8px;
+  border: 1px solid rgba(212,244,220,.16);
+  border-radius: 11px;
+  color: #f4fff7;
+  background: linear-gradient(135deg, rgba(103,174,133,.19), rgba(255,255,255,.055));
+  text-decoration: none;
+  transition: transform .22s ease, border-color .22s ease, background .22s ease;
+}
+#nawasa-space .ns-section-emblem {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  place-items: center;
+  border: 1px solid rgba(226,246,225,.3);
+  border-radius: 9px;
+  color: #d8c18b;
+  background: rgba(255,255,255,.08);
+  box-shadow: inset 0 1px rgba(255,255,255,.12), 0 3px 8px rgba(0,0,0,.12);
+}
+#nawasa-space .ns-section-emblem svg { width: 17px; height: 17px; }
+#nawasa-space .ns-country-copy { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
+
+#nawasa-space .ns-country-link:hover,
+#nawasa-space .ns-country-link:focus-visible {
+  border-color: rgba(238,213,156,.7);
+  outline: none;
+  background: rgba(191,160,99,.2);
+  transform: translateY(-2px);
+}
+#nawasa-space .ns-country-link.ns-feed-active {
+  border-color: rgba(255,224,157,.88);
+  background: linear-gradient(135deg, rgba(177,145,77,.35), rgba(255,255,255,.12));
+  box-shadow: inset 0 0 0 1px rgba(255,235,187,.12), 0 0 14px rgba(216,184,112,.12);
+}
+#nawasa-space .ns-country-link strong {
+  font: 800 9px/1.55 "Cairo", Tahoma, sans-serif;
+  overflow-wrap: anywhere;
+}
+#nawasa-space .ns-country-link small {
+  color: #c6dfca;
+  font: 600 8px/1.45 "Cairo", Tahoma, sans-serif;
+}
+#nawasa-space .ns-globe-help {
+  display: block;
+  margin-top: 3px;
+  color: #94ad9d;
+  font: 600 9px/1.7 "Cairo", Tahoma, sans-serif;
+}
+
+/* Whole-word flight keeps Arabic joining and ligatures intact. */
+#nawasa-space .ns-formed-headlines {
+  right: 3%;
+  bottom: 2px;
+  left: 3%;
+  min-height: 66px;
+  z-index: 14;
+  perspective: 1000px;
+}
+#nawasa-space .ns-formed-title {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: min(94%, 850px);
+  padding: 9px 22px 10px;
+  border: 1px solid rgba(202,177,119,.4);
+  border-radius: 24px;
+  color: #135f49;
+  background: linear-gradient(120deg, rgba(255,255,255,.94), rgba(226,247,233,.9));
+  box-shadow: 0 10px 28px rgba(20,93,60,.13), inset 0 1px rgba(255,255,255,.96);
+  direction: rtl !important;
+  unicode-bidi: isolate;
+  text-align: center;
+  writing-mode: horizontal-tb;
+  font-family: "Cairo", "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  font-size: clamp(11px,1.55vw,15px);
+  font-weight: 900;
+  line-height: 2;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  overflow-wrap: anywhere;
+  transform-style: preserve-3d;
+}
+#nawasa-space .ns-formed-title::after {
+  content: "⚡";
+  position: absolute;
+  top: -19px;
+  left: 4px;
+  z-index: 2;
+  color: #fff1a5;
+  font-size: 27px;
+  opacity: 0;
+  filter: drop-shadow(0 0 0 rgba(255,222,95,0));
+  pointer-events: none;
+}
+#nawasa-space .ns-formed-title.ns-complete {
+  border-color: rgba(220,184,93,.85);
+  color: #07583f;
+  box-shadow: 0 0 0 3px rgba(255,225,135,.1), 0 0 24px rgba(255,220,105,.28), 0 10px 28px rgba(20,93,60,.13), inset 0 1px white;
+  animation: nsCompletedGlow 1.55s ease-in-out infinite alternate;
+}
+#nawasa-space .ns-formed-title.ns-complete::after {
+  animation: nsBoltFlash .95s ease-out both;
+}
+#nawasa-space .ns-formed-eyebrow {
+  display: block;
+  margin-bottom: 1px;
+  color: #ae9259;
+  font: 800 7px/1.4 "Segoe UI", Tahoma, sans-serif;
+  letter-spacing: 1.8px;
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: center;
+}
+/*
+  Keep the headline in a real RTL layout. Each complete word is a separate
+  flex item, so the visual order starts at the right without splitting Arabic
+  joining characters or allowing embedded Latin/digit runs to reverse the line.
+*/
+#nawasa-space .ns-formed-text {
+  display: flex;
+  flex-flow: row wrap;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: .12em .38em;
+  width: 100%;
+  direction: rtl !important;
+  unicode-bidi: isolate !important;
+  text-align: right !important;
+  white-space: normal;
+  writing-mode: horizontal-tb;
+}
+#nawasa-space .ns-title-word {
+  display: inline-block;
+  flex: 0 0 auto;
+  direction: rtl;
+  unicode-bidi: isolate;
+  text-align: right;
+  white-space: nowrap;
+  opacity: 0;
+  transform-style: preserve-3d;
+  animation: nsWordAssemble .88s cubic-bezier(.16,.8,.22,1) forwards;
+  animation-delay: var(--word-delay,0ms);
+  will-change: transform, opacity, filter;
+}
+@keyframes nsWordAssemble {
+  0% {
+    opacity: 0;
+    filter: blur(7px);
+    transform: translate3d(var(--word-x),var(--word-y),var(--word-z)) rotateX(155deg) rotateY(125deg) scale(.18);
+  }
+  68% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0,0,25px) rotateX(-10deg) rotateY(-14deg) scale(1.13);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0,0,0) rotateX(0) rotateY(0) scale(1);
+  }
+}
+@keyframes nsBoltFlash {
+  0% { opacity: 0; transform: translate3d(20px,-12px,50px) rotate(30deg) scale(.2); filter: drop-shadow(0 0 0 rgba(255,220,80,0)); }
+  25% { opacity: 1; transform: translate3d(0,0,65px) rotate(-8deg) scale(1.5); filter: drop-shadow(0 0 16px #ffe37a) drop-shadow(0 0 28px #fff); }
+  48% { opacity: .2; transform: translate3d(-3px,3px,20px) rotate(7deg) scale(.9); }
+  65% { opacity: 1; transform: translate3d(0,0,70px) rotate(-4deg) scale(1.15); filter: drop-shadow(0 0 13px #ffe37a) drop-shadow(0 0 25px #fff); }
+  100% { opacity: 0; transform: translate3d(-14px,10px,0) rotate(15deg) scale(.45); filter: drop-shadow(0 0 0 rgba(255,220,80,0)); }
+}
+@keyframes nsCompletedGlow {
+  from { filter: drop-shadow(0 0 0 rgba(255,220,105,0)); }
+  to { filter: drop-shadow(0 0 11px rgba(255,220,105,.58)); }
+}
+
+@media (max-width: 980px) {
+  #nawasa-space .ns-continent-panel {
+    top: auto;
+    right: 50%;
+    bottom: 72px;
+    left: auto;
+    width: min(92vw, 430px);
+    max-height: 190px;
+    transform: translate3d(50%,8px,0) scale(.95);
+    transform-origin: center bottom;
+  }
+  #nawasa-space .ns-continent-panel.ns-open { transform: translate3d(50%,0,0) scale(1); }
+  #nawasa-space .ns-continent-lands { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  #nawasa-space .ns-formed-title { max-width: 97%; font-size: 12px; }
+}
+@media (max-width: 560px) {
+  #nawasa-space .ns-floating-letter { opacity: .54; }
+  #nawasa-space .ns-globe-tag { max-width: 91px; min-width: 48px; font-size: 7px; padding: 3px 6px; }
+  #nawasa-space .ns-continent-hotspot::after { font-size: 6px; }
+  #nawasa-space .ns-continent-panel { bottom: 66px; padding: 11px; max-height: 190px; }
+  #nawasa-space .ns-continent-panel h3 { font-size: 14px; }
+  #nawasa-space .ns-continent-lands { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; }
+  #nawasa-space .ns-country-link { min-height: 43px; padding: 5px 6px; }
+  #nawasa-space .ns-country-link strong { font-size: 8px; }
+  #nawasa-space .ns-country-link small { font-size: 7px; }
+  #nawasa-space .ns-formed-title { padding: 7px 12px; font-size: 10px; }
+  #nawasa-space .ns-globe-help { max-width: 90%; font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #nawasa-space .ns-floating-letter,
+  #nawasa-space .ns-title-word,
+  #nawasa-space .ns-formed-title,
+  #nawasa-space .ns-formed-title::after { animation: none !important; }
+  #nawasa-space .ns-title-word { opacity: 1; transform: none; }
+}
+
+
+/* Luminous SVG emblems anchored to the rotating continent regions. */
+#nawasa-space .ns-continent-emblem {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  width: clamp(34px, 8.4vw, 52px);
+  aspect-ratio: 1;
+  place-items: center;
+  color: var(--emblem-accent, #ffe6a6);
+  border: 1px solid color-mix(in srgb, var(--emblem-accent, #ffe6a6) 78%, white 22%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 25%, rgba(255,255,255,.34), transparent 34%),
+    radial-gradient(circle, rgba(8,73,75,.92), rgba(2,37,59,.82));
+  box-shadow:
+    0 0 0 3px rgba(226,255,238,.07),
+    0 0 13px color-mix(in srgb, var(--emblem-accent, #ffe6a6) 55%, transparent),
+    inset 0 0 13px rgba(255,255,255,.12),
+    0 5px 15px rgba(0,18,36,.38);
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+  animation: nsContinentEmblemFloat 3.7s ease-in-out infinite;
+  transition: box-shadow .35s ease, filter .35s ease, scale .35s ease;
+}
+#nawasa-space .ns-continent-emblem svg {
+  position: relative;
+  z-index: 2;
+  width: 62%;
+  height: 62%;
+  overflow: visible;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+#nawasa-space .ns-continent-emblem-halo {
+  position: absolute;
+  inset: -5px;
+  border: 1px solid color-mix(in srgb, var(--emblem-accent, #ffe6a6) 52%, transparent);
+  border-radius: 50%;
+  opacity: .65;
+  transform: rotateX(64deg) rotateZ(-18deg);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--emblem-accent, #ffe6a6) 45%, transparent);
+}
+#nawasa-space .ns-continent-hotspot:hover .ns-continent-emblem,
+#nawasa-space .ns-continent-hotspot:focus-visible .ns-continent-emblem,
+#nawasa-space .ns-continent-hotspot.ns-active .ns-continent-emblem {
+  filter: brightness(1.28) saturate(1.2);
+  scale: 1.22;
+  box-shadow:
+    0 0 0 6px rgba(255,239,194,.1),
+    0 0 25px color-mix(in srgb, var(--emblem-accent, #ffe6a6) 82%, transparent),
+    0 0 48px rgba(255,255,255,.25),
+    inset 0 0 18px rgba(255,255,255,.22);
+}
+#nawasa-space .ns-continent-emblem-compact {
+  position: relative;
+  top: auto;
+  left: auto;
+  display: inline-grid;
+  width: 35px;
+  flex: 0 0 35px;
+  margin-inline-end: 7px;
+  vertical-align: middle;
+  animation-duration: 4.5s;
+}
+#nawasa-space .ns-continent-emblem-compact + .ns-continent-kicker {
+  display: inline-block;
+  vertical-align: middle;
+}
+#nawasa-space .ns-continent-panel-head > div:first-child {
+  display: grid;
+  grid-template-columns: 35px 1fr;
+  align-items: center;
+  column-gap: 8px;
+}
+#nawasa-space .ns-continent-panel-head .ns-continent-emblem-compact {
+  grid-row: 1 / span 2;
+  grid-column: 1;
+  margin: 0;
+}
+#nawasa-space .ns-continent-panel-head .ns-continent-kicker,
+#nawasa-space .ns-continent-panel-head h3 {
+  grid-column: 2;
+}
+@keyframes nsContinentEmblemFloat {
+  0%,100% { margin-top: 0; }
+  50% { margin-top: -4px; }
+}
+@media (max-width: 560px) {
+  #nawasa-space .ns-continent-emblem { width: clamp(27px, 9vw, 37px); }
+  #nawasa-space .ns-continent-emblem-halo { inset: -3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #nawasa-space .ns-continent-emblem { animation: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nawasa-space .ns-rss-orbit-ring,
+  #nawasa-space .ns-rss-orbit-word,
+  #nawasa-space .ns-rss-orbit-glyph,
+  #nawasa-space .ns-rss-star-field,
+  #nawasa-space .ns-rss-core-halo {
+    animation: none !important;
+  }
+}
+
+
+
+/* =========================================================
+   RESPONSIVE CONTAINMENT PATCH
+   Keep the atlas inside its Blogger column; scale by the
+   component width (not the browser viewport) and never push
+   the forum layout wider.
+   ========================================================= */
+#nawasa-atlas-frame {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+  overflow-x: clip;
+  container-name: ns-atlas;
+  container-type: inline-size;
+}
+#nawasa-space {
+  width: 100% !important;
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+  overflow-x: clip;
+}
+#nawasa-space .ns-universe {
+  width: 100%;
+  max-width: 1050px;
+  min-width: 0;
+  height: clamp(390px, 58cqi, 610px);
+}
+#nawasa-space .ns-globe-shell {
+  width: min(100%, 510px);
+  max-width: 100%;
+  min-width: 0;
+}
+#nawasa-space .ns-globe {
+  width: min(76cqi, 385px);
+  max-width: 100%;
+  min-width: 0;
+}
+#nawasa-space .ns-orbit-ring {
+  width: min(76cqi, 640px);
+  height: min(25cqi, 205px);
+}
+#nawasa-space .ns-orbit-ring-two {
+  width: min(88cqi, 760px);
+  height: min(31cqi, 250px);
+}
+#nawasa-space .ns-orbit-ring-three {
+  width: min(64cqi, 530px);
+  height: min(20cqi, 165px);
+}
+#nawasa-space .ns-feed-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, min(244px, 30%)) minmax(0, 1fr);
+  align-items: stretch;
+  width: 100%;
+  max-width: 1220px;
+  min-width: 0;
+  gap: clamp(7px, 1.2cqi, 14px);
+}
+#nawasa-space .ns-feed-toolbar-meta {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  flex: none;
+  padding-inline: clamp(5px, 1cqi, 10px);
+}
+#nawasa-space .ns-rss-cosmos {
+  width: min(100%, 224px);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 224 / 194;
+  min-width: 0;
+  flex: 0 1 224px;
+}
+#nawasa-space .ns-rss-core {
+  width: min(164px, 76%);
+  min-width: 0;
+}
+#nawasa-space .ns-rss-core .ns-main-feed,
+#nawasa-space .ns-main-feed {
+  width: 100%;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#nawasa-space .ns-section-atlas {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+#nawasa-space .ns-mini-continent {
+  flex: 0 0 clamp(176px, 21cqi, 206px);
+  min-width: 0;
+}
+#nawasa-space .ns-feed {
+  width: 100%;
+  max-width: 1220px;
+  min-width: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+#nawasa-space .ns-item,
+#nawasa-space .ns-title,
+#nawasa-space .ns-card-head,
+#nawasa-space .ns-actions {
+  min-width: 0;
+  max-width: 100%;
+}
+#nawasa-space img,
+#nawasa-space video,
+#nawasa-space iframe,
+#nawasa-space table,
+#nawasa-space pre {
+  max-width: 100%;
+}
+
+@container ns-atlas (max-width: 980px) {
+  #nawasa-space .ns-feed {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container ns-atlas (max-width: 760px) {
+  #nawasa-space .ns-feed-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #nawasa-space .ns-feed-toolbar-meta {
+    display: flex;
+    width: 100%;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  #nawasa-space .ns-rss-cosmos {
+    width: min(224px, 100%);
+    flex: 0 1 224px;
+  }
+  #nawasa-space .ns-section-atlas {
+    width: 100%;
+    flex: none;
+  }
+  #nawasa-space .ns-universe {
+    height: clamp(370px, 92cqi, 530px);
+  }
+  #nawasa-space .ns-globe {
+    width: min(76cqi, 340px);
+  }
+  #nawasa-space .ns-mini-continent {
+    flex-basis: 190px;
+  }
+}
+@container ns-atlas (max-width: 560px) {
+  #nawasa-space {
+    padding: 20px 9px 17px;
+    border-radius: 18px;
+  }
+  #nawasa-space .ns-universe {
+    height: clamp(350px, 112cqi, 470px);
+  }
+  #nawasa-space .ns-globe-shell {
+    top: 41%;
+    width: 100%;
+  }
+  #nawasa-space .ns-globe {
+    width: min(76cqi, 320px);
+  }
+  #nawasa-space .ns-orbit-ring {
+    top: 40%;
+    width: 95cqi;
+    height: 31cqi;
+  }
+  #nawasa-space .ns-orbit-ring-two {
+    width: 106cqi;
+    height: 37cqi;
+  }
+  #nawasa-space .ns-orbit-ring-three {
+    width: 82cqi;
+    height: 25cqi;
+  }
+  #nawasa-space .ns-formed-headlines {
+    right: 2%;
+    left: 2%;
+    max-width: 96%;
+  }
+  #nawasa-space .ns-formed-title {
+    width: 96%;
+    max-width: 96%;
+    padding: 6px 8px;
+    font-size: 9px;
+  }
+  #nawasa-space .ns-feed {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
+  }
+  #nawasa-space .ns-item {
+    min-height: 180px;
+  }
+  #nawasa-space .ns-title {
+    min-height: 55px;
+  }
+  #nawasa-space .ns-mini-continent {
+    flex-basis: 184px;
+  }
+  #nawasa-space .ns-paper {
+    width: 100%;
+    max-width: 100%;
+    padding: 25px 13px;
+  }
+}
+@container ns-atlas (max-width: 360px) {
+  #nawasa-space .ns-header h2 {
+    font-size: clamp(25px, 8cqi, 30px);
+  }
+  #nawasa-space .ns-globe {
+    width: min(72cqi, 270px);
+  }
+  #nawasa-space .ns-section-title {
+    gap: 7px;
+  }
+  #nawasa-space .ns-section-title h3 {
+    font-size: 17px;
+  }
+  #nawasa-space .ns-mini-continent {
+    flex-basis: 172px;
+  }
+}
+
+/* Fallbacks for browsers without CSS container-query support. */
+@supports not (width: 1cqi) {
+  #nawasa-space .ns-feed-toolbar { display: flex; flex-wrap: wrap; }
+  #nawasa-space .ns-feed-toolbar-meta { flex: 1 1 190px; }
+  #nawasa-space .ns-section-atlas { flex: 1 1 100%; }
+  @media (max-width: 760px) {
+    #nawasa-space .ns-feed-toolbar { flex-direction: column; }
+    #nawasa-space .ns-feed-toolbar-meta,
+    #nawasa-space .ns-section-atlas { width: 100%; }
+  }
+}
